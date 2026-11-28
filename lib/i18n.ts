@@ -109,6 +109,11 @@ const en = {
   chooseSinhala: "සිංහල (Sinhala)",
   chooseEnglish: "English",
   languageToggleLabel: "Language",
+  signIn: "Sign in",
+  signInWith: (provider: string) => `Continue with ${provider}`,
+  signOut: "Sign out",
+  signInNote: "Sign in to keep your saved horoscopes with your account.",
+  signInFailed: "Sign-in did not work. Please try again.",
 
   heroTitle: "Explore your birth chart and planetary positions accurately",
   heroSubtitle: "Easily get your Lagna, horoscope chart, Navamsha, Maha Dasha and more of your astrological details.",
@@ -217,6 +222,8 @@ const en = {
   printedOn: "Prepared on",
   disclaimer:
     "This reading follows traditional Sri Lankan Jyotisha for cultural and reflective purposes. It is not a substitute for medical, legal, or financial advice.",
+  footerBrand: (year: number) => `© ${year} Handahana`,
+  footerRights: "All rights reserved.",
   footer: "Calculations: Swiss Ephemeris · Lahiri ayanamsha · Whole-sign houses",
   modeChart: "View Your Horoscope",
   modeDaily: "How is Today for You?",
@@ -338,6 +345,11 @@ const si: Dictionary = {
   chooseSinhala: "සිංහල (Sinhala)",
   chooseEnglish: "English",
   languageToggleLabel: "භාෂාව",
+  signIn: "පිවිසෙන්න",
+  signInWith: (provider: string) => `${provider} මගින් පිවිසෙන්න`,
+  signOut: "ඉවත් වන්න",
+  signInNote: "ඔබේ සුරැකි හඳහන් ගිණුමත් සමඟ තබා ගැනීමට පිවිසෙන්න.",
+  signInFailed: "පිවිසීම අසාර්ථක විය. කරුණාකර නැවත උත්සාහ කරන්න.",
 
   heroTitle: "ඔබේ ජන්ම පත්‍රය සහ ග්‍රහ පිහිටීම් නිවැරදිව විමසා බලන්න",
   heroSubtitle: "ඔබේ ලග්නය, කේන්දරය, නවාංශකය සහ මහ දශා ඇතුළු ජ්‍යොතිෂ්‍ය තොරතුරු පහසුවෙන් ලබාගන්න.",
@@ -446,6 +458,8 @@ const si: Dictionary = {
   printedOn: "සකස් කළ දිනය",
   disclaimer:
     "මෙම පලාපල ශ්‍රී ලාංකේය සම්ප්‍රදායික ජ්‍යොතිෂය අනුව සංස්කෘතික හා ආවර්ජනීය අරමුණු සඳහා පමණි. වෛද්‍ය, නීති හෝ මූල්‍ය උපදෙස් සඳහා ආදේශකයක් නොවේ.",
+  footerBrand: (year: number) => `© ${year} හඳහන`,
+  footerRights: "සියලුම හිමිකම් ඇවිරිණි.",
   footer: "ගණනය: Swiss Ephemeris · ලාහිරි අයනාංශය · සම්පූර්ණ රාශි භාව ක්‍රමය",
   modeChart: "ඔබේ හඳහන බලන්න",
   modeDaily: "අද දවස ඔබට කොහොමද?",

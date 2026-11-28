@@ -164,7 +164,10 @@ export function HandahanaApp() {
         )}
       </div>
 
-      <footer className="no-print mt-12 px-4 text-center text-xs leading-relaxed text-indigo-200/65 sm:mt-16">{t.footer}</footer>
+      <footer className="no-print mt-12 border-t border-gold-400/15 px-4 pt-5 text-center text-xs leading-relaxed text-indigo-200/65 sm:mt-16">
+        <p className="font-sinhala font-medium text-gold-100/80">{t.footerBrand(new Date().getFullYear())}</p>
+        <p className="font-sinhala">{t.footerRights}</p>
+      </footer>
     </main>
   );
 }
