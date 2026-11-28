@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { MouseEvent } from "react";
+import { AccountMenu } from "@/components/AccountMenu";
 import { LotusMark } from "@/components/LanguageModal";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Lang } from "@/lib/i18n";
@@ -32,6 +33,8 @@ export function Navbar() {
 
         {/* Sections from tablet width up; phones use the bottom bar (BottomNav). */}
         <NavLinks />
+
+        <AccountMenu />
 
         <div
           role="radiogroup"
