@@ -3,11 +3,12 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { profiles } from "@/lib/db/schema";
+import { getSessionUser } from "@/lib/auth/session";
 import { MAX_PROFILES, SaveProfileSchema } from "@/lib/types";
 
 /**
- * Saved profiles for this visitor. There are no accounts: a random id in an
- * httpOnly cookie owns the rows, and it is only set once someone chooses to save.
+ * Saved profiles for this visitor. Signed-in users own their rows by account id;
+ * everyone else gets a random id in an httpOnly cookie, set once they choose to save.
  * Without a database these return 503 and the browser keeps its local copy.
  */
 
@@ -17,7 +18,10 @@ const visitorId = z.uuid();
 
 const unavailable = () => Response.json({ error: "database_unavailable" }, { status: 503 });
 
+/** The signed-in account's id when logged in, otherwise the anonymous cookie id. */
 async function currentVisitor(): Promise<string | null> {
+  const user = await getSessionUser();
+  if (user) return user.id;
   const parsed = visitorId.safeParse((await cookies()).get(VISITOR_COOKIE)?.value);
   return parsed.success ? parsed.data : null;
 }
@@ -57,6 +61,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return Response.json({ error: "invalid_profile" }, { status: 400 });
   const { id, values, lagnaIndex } = parsed.data;
 
+  const signedIn = await getSessionUser();
   const existing = await currentVisitor();
   const visitor = existing ?? crypto.randomUUID();
   const savedAt = new Date();
@@ -93,7 +98,8 @@ export async function POST(request: Request) {
     return unavailable();
   }
 
-  // Refresh the expiry on every save, so active visitors keep their profiles.
+  // Signed-in accounts need no cookie; anonymous visitors get a refreshed expiry on every save.
+  if (signedIn) return Response.json({ ok: true });
   (await cookies()).set(VISITOR_COOKIE, visitor, {
     httpOnly: true,
     sameSite: "lax",
