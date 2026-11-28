@@ -25,7 +25,7 @@ export const dailyHoroscopeCache = pgTable(
   (table) => [index("daily_horoscope_cache_expires_at_idx").on(table.expiresAt)],
 );
 
-/** A person who signed in with an OAuth provider (Google, Facebook). */
+/** A person who signed in with an OAuth provider (currently Google). */
 export const users = pgTable(
   "users",
   {

@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { profiles, users } from "@/lib/db/schema";
-import { facebookClient, googleClient, isProvider, type ProviderId } from "@/lib/auth/providers";
+import { googleClient, isProvider } from "@/lib/auth/providers";
 import { createSession } from "@/lib/auth/session";
 
 const VISITOR_COOKIE = "handahana_visitor";
@@ -23,26 +23,10 @@ const GoogleClaims = z.object({
   picture: z.string().optional(),
 });
 
-const FacebookMe = z.object({
-  id: z.string(),
-  name: z.string().optional(),
-  email: z.string().optional(),
-  picture: z.object({ data: z.object({ url: z.string() }) }).optional(),
-});
-
-async function fetchProfile(provider: ProviderId, request: Request, code: string, verifier?: string): Promise<OAuthProfile> {
-  if (provider === "google") {
-    const tokens = await googleClient(request).validateAuthorizationCode(code, verifier ?? "");
-    const claims = GoogleClaims.parse(decodeIdToken(tokens.idToken()));
-    return { accountId: claims.sub, name: claims.name ?? null, email: claims.email ?? null, image: claims.picture ?? null };
-  }
-  const tokens = await facebookClient(request).validateAuthorizationCode(code);
-  const res = await fetch(
-    `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${encodeURIComponent(tokens.accessToken())}`,
-  );
-  if (!res.ok) throw new Error(`Facebook profile request failed (${res.status})`);
-  const me = FacebookMe.parse(await res.json());
-  return { accountId: me.id, name: me.name ?? null, email: me.email ?? null, image: me.picture?.data.url ?? null };
+async function fetchProfile(request: Request, code: string, verifier?: string): Promise<OAuthProfile> {
+  const tokens = await googleClient(request).validateAuthorizationCode(code, verifier ?? "");
+  const claims = GoogleClaims.parse(decodeIdToken(tokens.idToken()));
+  return { accountId: claims.sub, name: claims.name ?? null, email: claims.email ?? null, image: claims.picture ?? null };
 }
 
 /** Moves profiles saved anonymously in this browser onto the account (the account's own copy wins on a clash). */
@@ -73,7 +57,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/auth/[provid
   if (!code || !state || !savedState || state !== savedState) return fail("failed");
 
   try {
-    const profile = await fetchProfile(provider, request, code, verifier);
+    const profile = await fetchProfile(request, code, verifier);
     const [user] = await db
       .insert(users)
       .values({ provider, providerAccountId: profile.accountId, name: profile.name, email: profile.email, image: profile.image })

@@ -15,7 +15,7 @@ interface AccountState {
   providers: string[];
 }
 
-const PROVIDER_LABEL: Record<string, string> = { google: "Google", facebook: "Facebook" };
+const PROVIDER_LABEL: Record<string, string> = { google: "Google" };
 
 /** Sign-in button / account menu for the navbar. Hidden until sign-in is configured on the server. */
 export function AccountMenu() {
